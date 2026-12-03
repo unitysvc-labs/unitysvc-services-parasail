@@ -689,6 +689,16 @@ class ParasailModelExtractor:
     # File I/O
     # ------------------------------------------------------------------
 
+    @staticmethod
+    def _carry_over(base_path: Path, model_id: str) -> Optional[Dict]:
+        """The committed parameters of a model this run could not refresh, or
+        None if it was never committed (nothing to keep)."""
+        try:
+            parameters = json.loads((base_path / PROVIDER_NAME / f"{model_id}.json").read_text())["parameters"]
+        except (OSError, ValueError, KeyError):
+            return None
+        return {**parameters, "service_name": f"{PROVIDER_NAME}/{model_id}", "provider_name": PROVIDER_NAME}
+
     def _write_file(self, content: str, output_file: Path):
         try:
             output_file.parent.mkdir(parents=True, exist_ok=True)
@@ -968,14 +978,21 @@ class ParasailModelExtractor:
             except Exception as e:
                 print(f"  ❌ Error processing {model_id}: {e}")
                 self.summary["failed_extractions"] += 1
+                # Still listed by /v1/models, so still sold: carry the committed
+                # parameters over unchanged. Leaving the model out would
+                # deprecate it, and a run with failures cannot switch
+                # deprecation off for everyone else (see below).
+                carried = self._carry_over(base_path, model_id)
+                if carried:
+                    param_contexts.append(carried)
 
         if not dry_run:
             # Deprecating on absence is only sound when this run saw the whole
             # catalog. A truncated run (--limit) yields a handful of models, and
-            # a run that dropped models to per-model errors cannot tell "retired
-            # upstream" from "we failed to fetch it" — either would retire live
-            # services. Skip deprecation rather than guess.
-            complete_run = limit is None and self.summary["failed_extractions"] == 0
+            # would retire every other one. A model that hit a per-model error
+            # is not a reason to skip: it is carried over from its committed
+            # file (``_carry_over``), so it is present and cannot be retired.
+            complete_run = limit is None
             if unpriced:
                 # These were yielded, so they are NOT deprecated — they keep
                 # their committed prices. Listed so the gap stays visible: a
@@ -988,7 +1005,7 @@ class ParasailModelExtractor:
             if not complete_run:
                 print(
                     "⚠️  Incomplete run "
-                    f"(limit={limit}, failures={self.summary['failed_extractions']})"
+                    f"(limit={limit})"
                     " — skipping deprecation of absent services."
                 )
             stats = write_params_from_iterator(
