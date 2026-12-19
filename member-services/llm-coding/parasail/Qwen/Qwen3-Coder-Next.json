@@ -9,7 +9,8 @@
     "price_input": "0.138",
     "price_output": "0.92",
     "served_model": "qwen3-coder-next",
-    "service_name": "llm-coding/parasail/Qwen/Qwen3-Coder-Next"
+    "service_name": "llm-coding/parasail/Qwen/Qwen3-Coder-Next",
+    "status": "deprecated"
   },
   "template": "llm-coding"
 }

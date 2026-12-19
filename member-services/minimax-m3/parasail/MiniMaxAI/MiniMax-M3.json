@@ -9,7 +9,8 @@
     "price_input": "0.345",
     "price_output": "1.38",
     "served_model": "minimax-m3",
-    "service_name": "minimax-m3/parasail/MiniMaxAI/MiniMax-M3"
+    "service_name": "minimax-m3/parasail/MiniMaxAI/MiniMax-M3",
+    "status": "deprecated"
   },
   "template": "minimax-m3"
 }

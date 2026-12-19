@@ -9,7 +9,8 @@
     "price_input": "0.276",
     "price_output": "2.53",
     "served_model": "qwen3.8-27b",
-    "service_name": "llm-balanced/parasail/Qwen/Qwen3.8-27B"
+    "service_name": "llm-balanced/parasail/Qwen/Qwen3.8-27B",
+    "status": "deprecated"
   },
   "template": "llm-balanced"
 }

@@ -9,7 +9,8 @@
     "price_input": "0.115",
     "price_output": "0.863",
     "served_model": "gpt-oss-120b",
-    "service_name": "gpt-oss-120b/parasail/openai/gpt-oss-120b"
+    "service_name": "gpt-oss-120b/parasail/openai/gpt-oss-120b",
+    "status": "deprecated"
   },
   "template": "gpt-oss-120b"
 }
