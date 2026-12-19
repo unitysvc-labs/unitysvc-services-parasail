@@ -9,7 +9,8 @@
     "price_input": "0.035",
     "price_output": "0.173",
     "served_model": "gpt-oss-20b",
-    "service_name": "llm-fast/parasail/openai/gpt-oss-20b"
+    "service_name": "llm-fast/parasail/openai/gpt-oss-20b",
+    "status": "deprecated"
   },
   "template": "llm-fast"
 }

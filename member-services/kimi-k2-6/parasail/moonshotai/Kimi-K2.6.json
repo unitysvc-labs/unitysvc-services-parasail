@@ -9,7 +9,8 @@
     "price_input": "0.863",
     "price_output": "4.025",
     "served_model": "kimi-k2.6",
-    "service_name": "kimi-k2-6/parasail/moonshotai/Kimi-K2.6"
+    "service_name": "kimi-k2-6/parasail/moonshotai/Kimi-K2.6",
+    "status": "deprecated"
   },
   "template": "kimi-k2-6"
 }

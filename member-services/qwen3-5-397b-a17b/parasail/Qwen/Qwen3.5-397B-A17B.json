@@ -9,7 +9,8 @@
     "price_input": "0.575",
     "price_output": "4.14",
     "served_model": "qwen3.5-397b-a17b",
-    "service_name": "qwen3-5-397b-a17b/parasail/Qwen/Qwen3.5-397B-A17B"
+    "service_name": "qwen3-5-397b-a17b/parasail/Qwen/Qwen3.5-397B-A17B",
+    "status": "deprecated"
   },
   "template": "qwen3-5-397b-a17b"
 }

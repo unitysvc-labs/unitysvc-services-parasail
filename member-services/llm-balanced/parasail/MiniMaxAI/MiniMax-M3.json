@@ -9,7 +9,8 @@
     "price_input": "0.345",
     "price_output": "1.38",
     "served_model": "minimax-m3",
-    "service_name": "llm-balanced/parasail/MiniMaxAI/MiniMax-M3"
+    "service_name": "llm-balanced/parasail/MiniMaxAI/MiniMax-M3",
+    "status": "deprecated"
   },
   "template": "llm-balanced"
 }
