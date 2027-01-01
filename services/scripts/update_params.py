@@ -1014,14 +1014,14 @@ class ParasailModelExtractor:
                 iter(param_contexts), output_dir, deprecate_missing=complete_run
             )
             # A template produces one service_type, so embedding and image
-            # services name their own template (templates/<service_type>/);
+            # services name their own template (templates/parasail-<service_type>/);
             # the rest use templates/.
             for context in param_contexts:
                 if context["service_type"] not in ("embedding", "image_generation"):
                     continue
                 path = Path(output_dir) / f"{context['service_name']}.json"
                 data = json.loads(path.read_text())
-                data["template"] = context["service_type"]
+                data["template"] = f"parasail-{context['service_type']}"
                 path.write_text(dump_canonical_json(data))
             # Report what the writer actually did. The old counter tracked this
             # script's own deprecation pass, which scanned for listing.json —
