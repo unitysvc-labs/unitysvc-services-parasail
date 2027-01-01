@@ -35,6 +35,7 @@ from jinja2 import Environment, FileSystemLoader, StrictUndefined
 
 from unitysvc_sellers.model_data import ModelDataFetcher, ModelDataLookup
 from unitysvc_sellers.params_render import write_params_from_iterator
+from unitysvc_sellers.utils import dump_canonical_json
 
 
 PROVIDER_NAME = "parasail"
@@ -589,7 +590,7 @@ class ParasailModelExtractor:
             "provider_name": PROVIDER_NAME,
             "offering_name": model_id,
             "env_api_key_name": ENV_API_KEY_NAME,
-            "time_created": time_created or _now_iso(),
+            "first_seen_at": time_created or _now_iso(),
             "status": "ready",
             # The MARKED-UP rate: what the customer pays UnitySVC on the
             # managed channel. `description` is set in build_price() because
@@ -668,7 +669,7 @@ class ParasailModelExtractor:
             "provider_name": PROVIDER_NAME,
             "provider_display_name": PROVIDER_DISPLAY_NAME,
             "env_api_key_name": ENV_API_KEY_NAME,
-            "time_created": time_created or _now_iso(),
+            "first_seen_at": time_created or _now_iso(),
             "offering_name": model_id,
             "display_name": display_name,
             "description": description,
@@ -743,9 +744,10 @@ class ParasailModelExtractor:
 
     @classmethod
     def _param_time_created(cls, path: Path) -> Optional[str]:
-        """time_created recorded inside a committed param file's ``parameters``
-        (the post-migration home of the field), so re-runs stay idempotent."""
-        return cls._param_field(path, "time_created")
+        """The creation time recorded inside a committed param file's ``parameters``,
+        so re-runs stay idempotent. It is stored as ``first_seen_at`` (rendered
+        as ``time_created``, a name the platform reserves for itself)."""
+        return cls._param_field(path, "first_seen_at")
 
     def write_listing(self, model_id: str, price: str, output_dir: Path):
         created = self._existing_time_created(output_dir / "listing.json")
@@ -1011,6 +1013,16 @@ class ParasailModelExtractor:
             stats = write_params_from_iterator(
                 iter(param_contexts), output_dir, deprecate_missing=complete_run
             )
+            # A template produces one service_type, so embedding and image
+            # services name their own template (templates/parasail-<service_type>/);
+            # the rest use templates/.
+            for context in param_contexts:
+                if context["service_type"] not in ("embedding", "image_generation"):
+                    continue
+                path = Path(output_dir) / f"{context['service_name']}.json"
+                data = json.loads(path.read_text())
+                data["template"] = f"parasail-{context['service_type']}"
+                path.write_text(dump_canonical_json(data))
             # Report what the writer actually did. The old counter tracked this
             # script's own deprecation pass, which scanned for listing.json —
             # a shape this repo has not had since the params migration — so it

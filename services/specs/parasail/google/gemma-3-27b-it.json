@@ -14,6 +14,7 @@
     },
     "display_name": "gemma-3-27b-it",
     "env_api_key_name": "PARASAIL_API_KEY",
+    "first_seen_at": "2026-08-13T02:09:46.079Z",
     "list_price": {
       "cached_input": "0.046",
       "description": "$0.092/$0.518 / 1M input/output tokens",
@@ -33,7 +34,6 @@
     "provider_display_name": "Parasail",
     "service_type": "llm",
     "status": "ready",
-    "supports_tools": false,
-    "time_created": "2026-08-13T02:09:46.079Z"
+    "supports_tools": false
   }
 }

@@ -10,6 +10,7 @@
     },
     "display_name": "parasail-gpt-oss-20b",
     "env_api_key_name": "PARASAIL_API_KEY",
+    "first_seen_at": "2026-08-13T02:09:57.401Z",
     "list_price": {
       "cached_input": "0.023",
       "description": "$0.035/$0.173 / 1M input/output tokens",
@@ -29,7 +30,6 @@
     "provider_display_name": "Parasail",
     "service_type": "llm",
     "status": "deprecated",
-    "supports_tools": true,
-    "time_created": "2026-08-13T02:09:57.401Z"
+    "supports_tools": true
   }
 }

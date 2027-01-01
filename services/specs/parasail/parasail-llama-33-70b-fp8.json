@@ -10,6 +10,7 @@
     },
     "display_name": "parasail-llama-33-70b-fp8",
     "env_api_key_name": "PARASAIL_API_KEY",
+    "first_seen_at": "2026-08-13T02:10:00.290Z",
     "list_price": {
       "cached_input": "0.127",
       "description": "$0.253/$0.575 / 1M input/output tokens",
@@ -29,7 +30,6 @@
     "provider_display_name": "Parasail",
     "service_type": "llm",
     "status": "deprecated",
-    "supports_tools": true,
-    "time_created": "2026-08-13T02:10:00.290Z"
+    "supports_tools": true
   }
 }

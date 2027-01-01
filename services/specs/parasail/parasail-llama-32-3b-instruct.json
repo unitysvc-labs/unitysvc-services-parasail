@@ -10,6 +10,7 @@
     },
     "display_name": "parasail-llama-32-3b-instruct",
     "env_api_key_name": "PARASAIL_API_KEY",
+    "first_seen_at": "2026-08-13T02:09:59.696Z",
     "list_price": {
       "description": "$0.058/$0.38 / 1M input/output tokens",
       "input": "0.058",
@@ -27,7 +28,6 @@
     "provider_display_name": "Parasail",
     "service_type": "llm",
     "status": "deprecated",
-    "supports_tools": true,
-    "time_created": "2026-08-13T02:09:59.696Z"
+    "supports_tools": true
   }
 }

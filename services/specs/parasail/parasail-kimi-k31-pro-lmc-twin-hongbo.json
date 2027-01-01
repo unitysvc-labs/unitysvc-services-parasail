@@ -10,13 +10,13 @@
     },
     "display_name": "parasail-kimi-k31-pro-lmc-twin-hongbo",
     "env_api_key_name": "PARASAIL_API_KEY",
+    "first_seen_at": "2026-12-03T17:11:37.129Z",
     "list_price": null,
     "offering_name": "parasail-kimi-k31-pro-lmc-twin-hongbo",
     "payout_price": null,
     "provider_display_name": "Parasail",
     "service_type": "llm",
     "status": "deprecated",
-    "supports_tools": true,
-    "time_created": "2026-12-03T17:11:37.129Z"
+    "supports_tools": true
   }
 }

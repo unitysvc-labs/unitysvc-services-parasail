@@ -1,0 +1,88 @@
+{
+  "properties": {
+    "api_base_url": {
+      "default": "https://api.parasail.io",
+      "type": "string"
+    },
+    "capability": {
+      "default": "embed",
+      "type": "string"
+    },
+    "description": {
+      "default": "",
+      "type": "string"
+    },
+    "details": {
+      "default": {
+        "context_length": null,
+        "parameter_count": null
+      },
+      "type": "object"
+    },
+    "display_name": {
+      "default": "Parasail Embedding Model",
+      "type": "string"
+    },
+    "env_api_key_name": {
+      "default": "PARASAIL_API_KEY",
+      "pattern": "^[A-Z_][A-Z0-9_]*$",
+      "type": "string"
+    },
+    "first_seen_at": {
+      "default": null,
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "list_price": {
+      "default": null,
+      "type": [
+        "object",
+        "null"
+      ]
+    },
+    "offering_name": {
+      "default": "parasail-embedding-model",
+      "type": "string"
+    },
+    "payout_price": {
+      "default": null,
+      "type": [
+        "object",
+        "null"
+      ]
+    },
+    "provider_display_name": {
+      "default": "Parasail",
+      "type": "string"
+    },
+    "provider_name": {
+      "default": "parasail",
+      "type": "string"
+    },
+    "service_name": {
+      "default": "parasail/parasail-embedding-model",
+      "type": "string"
+    },
+    "service_type": {
+      "default": "embedding",
+      "enum": [
+        "embedding"
+      ],
+      "type": "string"
+    },
+    "status": {
+      "default": "ready",
+      "type": "string"
+    },
+    "supports_tools": {
+      "default": null,
+      "type": [
+        "boolean",
+        "null"
+      ]
+    }
+  },
+  "type": "object"
+}

@@ -10,13 +10,13 @@
     },
     "display_name": "parasail-glm-53-flash-vercel",
     "env_api_key_name": "PARASAIL_API_KEY",
+    "first_seen_at": "2026-10-08T08:47:00.247Z",
     "list_price": null,
     "offering_name": "parasail-glm-53-flash-vercel",
     "payout_price": null,
     "provider_display_name": "Parasail",
     "service_type": "llm",
     "status": "deprecated",
-    "supports_tools": true,
-    "time_created": "2026-10-08T08:47:00.247Z"
+    "supports_tools": true
   }
 }

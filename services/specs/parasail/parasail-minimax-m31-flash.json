@@ -10,6 +10,7 @@
     },
     "display_name": "parasail-minimax-m31-flash",
     "env_api_key_name": "PARASAIL_API_KEY",
+    "first_seen_at": "2026-10-23T07:20:25.676Z",
     "list_price": {
       "cached_input": "0.017",
       "description": "$0.173/$0.69 / 1M input/output tokens",
@@ -29,7 +30,6 @@
     "provider_display_name": "Parasail",
     "service_type": "llm",
     "status": "ready",
-    "supports_tools": true,
-    "time_created": "2026-10-23T07:20:25.676Z"
+    "supports_tools": true
   }
 }

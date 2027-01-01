@@ -13,6 +13,7 @@
     },
     "display_name": "gpt-oss-120b-fast",
     "env_api_key_name": "PARASAIL_API_KEY",
+    "first_seen_at": "2026-08-13T02:09:49.175Z",
     "list_price": {
       "description": "$0.173/$0.863 / 1M input/output tokens",
       "input": "0.173",
@@ -30,7 +31,6 @@
     "provider_display_name": "Parasail",
     "service_type": "llm",
     "status": "ready",
-    "supports_tools": true,
-    "time_created": "2026-08-13T02:09:49.175Z"
+    "supports_tools": true
   }
 }
