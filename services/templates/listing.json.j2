@@ -4,7 +4,9 @@
     into `llm`. The capability is the thing the examples must match. -#}
 {%- set _cap = capability | default("chat", true) %}
 {
-  "time_created": "{{ time_created }}",
+{%- if first_seen_at | default(none) %}
+  "time_created": "{{ first_seen_at }}",
+{%- endif %}
   "name": "{{ service_name }}",
   "status": "{{ status | default('ready') }}",
   "currency": "USD",
@@ -56,11 +58,11 @@
 {#- Parasail prices input and output separately, so the catalog rate cell has to
     name both. `list_price.description` is authored in update_params.build_price
     and is already in the parsed price-tag grammar, so it is used as-is rather
-    than restated here. `.get()` not `.price`: the env is StrictUndefined, where
+    than restated here. `| default` because the env is StrictUndefined, where
     a bare attribute miss raises instead of being falsy. The single-`price`
     branch remains for any param file predating the input/output split. #}
-{%- set _managed_rate = list_price.description if list_price.get('input')
-      else (('$' ~ list_price.price ~ ' / 1M tokens') if list_price.get('price') else '') %}
+{%- set _managed_rate = list_price.description if list_price.input | default(none)
+      else (('$' ~ list_price.price ~ ' / 1M tokens') if list_price.price | default(none) else '') %}
   "list_price": {
     "type": "channel",
     "default": "managed",
@@ -83,8 +85,8 @@
           blended fallback still needs restating: "Pricing Per 1M Tokens" names
           a unit and no number, so it parses to the amount "Pricing" with the
           unit "1M Tokens" and the rate never appears. #}
-      "managed": {{ (list_price if list_price.get('input')
-                     else dict(list_price, description='$' ~ list_price.price ~ ' per 1M tokens')) | tojson }}
+      "managed": {{ (list_price if list_price.input | default(none)
+                     else list_price | merge({"description": '$' ~ list_price.price ~ ' per 1M tokens'})) | tojson }}
     }
   },
 {%- endif %}
@@ -148,7 +150,7 @@
       "upstream_dialect": "openai",
       {#- Parasail's API reports supports_tools=null for every model, so the
           repo's default of true is preserved rather than newly narrowed. -#}
-      "tools": {{ (supports_tools | default(true)) | tojson }},
+      "tools": {{ (true if (supports_tools is not defined or supports_tools is none) else supports_tools) | tojson }},
       "sleep": 5
     }
 {%- endif %}

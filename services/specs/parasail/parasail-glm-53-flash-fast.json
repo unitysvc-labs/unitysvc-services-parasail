@@ -10,6 +10,7 @@
     },
     "display_name": "parasail-glm-53-flash-fast",
     "env_api_key_name": "PARASAIL_API_KEY",
+    "first_seen_at": "2026-10-08T08:46:58.839Z",
     "list_price": {
       "cached_input": "0.043",
       "description": "$0.216/$0.719 / 1M input/output tokens",
@@ -29,7 +30,6 @@
     "provider_display_name": "Parasail",
     "service_type": "llm",
     "status": "deprecated",
-    "supports_tools": true,
-    "time_created": "2026-10-08T08:46:58.839Z"
+    "supports_tools": true
   }
 }

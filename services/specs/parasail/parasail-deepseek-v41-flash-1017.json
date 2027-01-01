@@ -10,6 +10,7 @@
     },
     "display_name": "parasail-deepseek-v41-flash-1017",
     "env_api_key_name": "PARASAIL_API_KEY",
+    "first_seen_at": "2026-10-23T07:19:46.615Z",
     "list_price": {
       "cached_input": "0.007",
       "description": "$0.345/$1.38 / 1M input/output tokens",
@@ -29,7 +30,6 @@
     "provider_display_name": "Parasail",
     "service_type": "llm",
     "status": "ready",
-    "supports_tools": true,
-    "time_created": "2026-10-23T07:19:46.615Z"
+    "supports_tools": true
   }
 }

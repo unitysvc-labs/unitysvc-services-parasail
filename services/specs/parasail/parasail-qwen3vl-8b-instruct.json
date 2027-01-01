@@ -10,6 +10,7 @@
     },
     "display_name": "parasail-qwen3vl-8b-instruct",
     "env_api_key_name": "PARASAIL_API_KEY",
+    "first_seen_at": "2026-08-13T02:10:09.442Z",
     "list_price": {
       "cached_input": "0.138",
       "description": "$0.288/$0.863 / 1M input/output tokens",
@@ -29,7 +30,6 @@
     "provider_display_name": "Parasail",
     "service_type": "llm",
     "status": "deprecated",
-    "supports_tools": true,
-    "time_created": "2026-08-13T02:10:09.442Z"
+    "supports_tools": true
   }
 }

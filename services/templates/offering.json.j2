@@ -1,5 +1,7 @@
 {
-  "time_created": "{{ time_created }}",
+{%- if first_seen_at | default(none) %}
+  "time_created": "{{ first_seen_at }}",
+{%- endif %}
 {#- Model-family logo (unitysvc/unitysvc-data#60): the catalog row shows the
     model's own mark rather than the provider's — the model is what a customer
     recognises, and the provider is already named beside it. Resolved from the
@@ -24,9 +26,9 @@
 {%- set _is_chat = (capability | default('chat', true)) == 'chat' %}
 {%- set _base = description | default(display_name ~ ' — a ' ~ service_type ~ ' model served by ' ~ provider_display_name, true) %}
 {%- set _dual = ' — callable in both OpenAI and Anthropic API styles through the UnitySVC gateway.' %}
-{%- set _brief = (_base ~ _dual) if ((_base | length) + (_dual | length) < 195) else _base %}
+{%- set _brief = (_base ~ _dual) if ((_base ~ _dual) | length < 195) else _base %}
 {%- if not _brief %}{%- set _brief = display_name ~ ' — a ' ~ service_type ~ ' model served by ' ~ provider_display_name %}{%- endif %}
-{%- set _ctx = ' with a ' ~ details.context_length ~ '-token context window' if details.context_length else '' %}
+{%- set _ctx = ' with a ' ~ details.context_length ~ '-token context window' if details.context_length | default(none) else '' %}
 {%- set _detail = display_name ~ ' is served by ' ~ provider_display_name ~ ' over an OpenAI-compatible API' ~ _ctx ~ '. Requests are proxied through the UnitySVC gateway and billed per token.' %}
 {%- set _howto = 'Reach it through the UnitySVC gateway on either channel: managed (the default) resells ' ~ provider_display_name ~ ' tokens at the listed rate, or byok, where you supply your own ' ~ provider_display_name ~ ' API key and pay ' ~ provider_display_name ~ ' directly.' %}
 {%- if _is_chat %}{%- set _howto = _howto ~ ' See the code examples for both styles.' %}{%- endif %}
@@ -50,7 +52,7 @@
       "rerank" if "rerank" in _n
       else ("text-to-speech" if ("tts" in _n or "text-to-speech" in _n)
       else ("speech-to-text" if ("whisper" in _n or "transcribe" in _n)
-      else {"embedding": "embed", "image_generation": "image-generate"}.get(service_type, "chat"))), true) %}
+      else ("embed" if service_type == "embedding" else ("image-generate" if service_type == "image_generation" else "chat")))), true) %}
   "capabilities": ["{{ _cap }}"],
   "status": "{{ status | default('ready') }}",
   "currency": "USD",
@@ -71,8 +73,7 @@
     send OpenAI or Anthropic; responses come back in kind). Embeddings and other
     non-chat types have no translator and no dual formats. #}
 {%- if _is_chat %}
-{%- set _details = details.copy() %}
-{%- set _ = _details.update({"input_formats": ["openai", "anthropic"], "output_formats": ["openai_response", "anthropic_response"]}) %}
+{%- set _details = details | merge({"input_formats": ["openai", "anthropic"], "output_formats": ["openai_response", "anthropic_response"]}) %}
   "details": {{ _details | tojson }},
 {%- else %}
   "details": {{ details | tojson }},

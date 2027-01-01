@@ -14,6 +14,7 @@
     },
     "display_name": "Qwen3-VL-8B-Instruct",
     "env_api_key_name": "PARASAIL_API_KEY",
+    "first_seen_at": "2026-08-13T02:09:42.715Z",
     "list_price": {
       "cached_input": "0.138",
       "description": "$0.288/$0.863 / 1M input/output tokens",
@@ -33,7 +34,6 @@
     "provider_display_name": "Parasail",
     "service_type": "llm",
     "status": "ready",
-    "supports_tools": true,
-    "time_created": "2026-08-13T02:09:42.715Z"
+    "supports_tools": true
   }
 }

@@ -10,13 +10,13 @@
     },
     "display_name": "parasail-glm-53-flash-h200-hongbo-1106",
     "env_api_key_name": "PARASAIL_API_KEY",
+    "first_seen_at": "2026-11-10T09:36:41.546Z",
     "list_price": null,
     "offering_name": "parasail-glm-53-flash-h200-hongbo-1106",
     "payout_price": null,
     "provider_display_name": "Parasail",
     "service_type": "llm",
     "status": "deprecated",
-    "supports_tools": true,
-    "time_created": "2026-11-10T09:36:41.546Z"
+    "supports_tools": true
   }
 }

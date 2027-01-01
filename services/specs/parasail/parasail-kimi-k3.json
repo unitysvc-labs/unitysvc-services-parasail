@@ -10,6 +10,7 @@
     },
     "display_name": "parasail-kimi-k3",
     "env_api_key_name": "PARASAIL_API_KEY",
+    "first_seen_at": "2026-08-13T02:09:59.132Z",
     "list_price": {
       "cached_input": "0.345",
       "description": "$3.45/$17.25 / 1M input/output tokens",
@@ -29,7 +30,6 @@
     "provider_display_name": "Parasail",
     "service_type": "llm",
     "status": "ready",
-    "supports_tools": true,
-    "time_created": "2026-08-13T02:09:59.132Z"
+    "supports_tools": true
   }
 }

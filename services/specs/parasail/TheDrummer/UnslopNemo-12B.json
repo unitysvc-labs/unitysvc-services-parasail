@@ -13,6 +13,7 @@
     },
     "display_name": "UnslopNemo-12B",
     "env_api_key_name": "PARASAIL_API_KEY",
+    "first_seen_at": "2026-08-29T00:20:45.404Z",
     "list_price": {
       "description": "Pricing Per 1M Tokens",
       "price": "0.11",
@@ -29,7 +30,6 @@
     "provider_display_name": "Parasail",
     "service_type": "llm",
     "status": "ready",
-    "supports_tools": false,
-    "time_created": "2026-08-29T00:20:45.404Z"
+    "supports_tools": false
   }
 }

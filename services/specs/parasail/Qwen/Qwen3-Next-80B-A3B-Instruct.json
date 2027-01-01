@@ -14,6 +14,7 @@
     },
     "display_name": "Qwen3-Next-80B-A3B-Instruct",
     "env_api_key_name": "PARASAIL_API_KEY",
+    "first_seen_at": "2026-08-13T02:09:42.291Z",
     "list_price": {
       "description": "Pricing Per 1M Tokens",
       "price": "0.70",
@@ -30,7 +31,6 @@
     "provider_display_name": "Parasail",
     "service_type": "llm",
     "status": "ready",
-    "supports_tools": true,
-    "time_created": "2026-08-13T02:09:42.291Z"
+    "supports_tools": true
   }
 }

@@ -10,6 +10,7 @@
     },
     "display_name": "GLM-5.3-fast",
     "env_api_key_name": "PARASAIL_API_KEY",
+    "first_seen_at": "2026-12-17T08:19:50.399Z",
     "list_price": {
       "cached_input": "0.299",
       "description": "$2.415/$7.59 / 1M input/output tokens",
@@ -29,7 +30,6 @@
     "provider_display_name": "Parasail",
     "service_type": "llm",
     "status": "ready",
-    "supports_tools": true,
-    "time_created": "2026-12-17T08:19:50.399Z"
+    "supports_tools": true
   }
 }

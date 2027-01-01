@@ -10,6 +10,7 @@
     },
     "display_name": "parasail-qwen-3-next-80b-instruct",
     "env_api_key_name": "PARASAIL_API_KEY",
+    "first_seen_at": "2026-08-13T02:10:04.303Z",
     "list_price": {
       "cached_input": "0.081",
       "description": "$0.115/$1.265 / 1M input/output tokens",
@@ -29,7 +30,6 @@
     "provider_display_name": "Parasail",
     "service_type": "llm",
     "status": "deprecated",
-    "supports_tools": true,
-    "time_created": "2026-08-13T02:10:04.303Z"
+    "supports_tools": true
   }
 }

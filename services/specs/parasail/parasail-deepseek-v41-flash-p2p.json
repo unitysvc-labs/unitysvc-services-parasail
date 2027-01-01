@@ -10,12 +10,12 @@
     },
     "display_name": "parasail-deepseek-v41-flash-p2p",
     "env_api_key_name": "PARASAIL_API_KEY",
+    "first_seen_at": "2026-11-10T09:36:22.305Z",
     "list_price": null,
     "offering_name": "parasail-deepseek-v41-flash-p2p",
     "payout_price": null,
     "provider_display_name": "Parasail",
     "service_type": "llm",
-    "status": "deprecated",
-    "time_created": "2026-11-10T09:36:22.305Z"
+    "status": "deprecated"
   }
 }

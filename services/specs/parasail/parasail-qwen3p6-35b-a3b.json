@@ -10,6 +10,7 @@
     },
     "display_name": "parasail-qwen3p6-35b-a3b",
     "env_api_key_name": "PARASAIL_API_KEY",
+    "first_seen_at": "2026-08-13T02:10:08.881Z",
     "list_price": {
       "cached_input": "0.029",
       "description": "$0.115/$1.035 / 1M input/output tokens",
@@ -29,7 +30,6 @@
     "provider_display_name": "Parasail",
     "service_type": "llm",
     "status": "ready",
-    "supports_tools": true,
-    "time_created": "2026-08-13T02:10:08.881Z"
+    "supports_tools": true
   }
 }

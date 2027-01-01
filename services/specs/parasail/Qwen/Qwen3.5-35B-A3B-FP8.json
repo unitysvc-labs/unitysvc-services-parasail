@@ -14,6 +14,7 @@
     },
     "display_name": "Qwen3.5-35B-A3B-FP8",
     "env_api_key_name": "PARASAIL_API_KEY",
+    "first_seen_at": "2026-08-13T02:09:43.220Z",
     "list_price": {
       "description": "Pricing Per 1M Tokens",
       "price": "0.50",
@@ -30,7 +31,6 @@
     "provider_display_name": "Parasail",
     "service_type": "llm",
     "status": "deprecated",
-    "supports_tools": true,
-    "time_created": "2026-08-13T02:09:43.220Z"
+    "supports_tools": true
   }
 }
