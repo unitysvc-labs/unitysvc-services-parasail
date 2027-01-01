@@ -1,1 +1,26 @@
-../provider.json
+{
+  "contact_email": "support@parasail.io",
+  "display_name": "Parasail",
+  "homepage": "https://parasail.io/",
+  "logo": "https://www.parasail.io/favicon.png",
+  "name": "parasail",
+  "rate_limits": [
+    {
+      "description": "UnitySVC self-imposed gateway concurrency cap for shared Parasail account traffic; Parasail publishes RPM limits, not a concurrency limit.",
+      "limit": 100,
+      "name": "parasail_concurrency",
+      "unit": "concurrent"
+    },
+    {
+      "description": "Parasail Serverless - User request rate limit. See https://docs.parasail.io/parasail-docs/operate-in-production/limits-and-quotas#rate-limits.",
+      "limit": 500,
+      "name": "parasail_rpm",
+      "unit": "requests",
+      "window": "minute"
+    }
+  ],
+  "secondary_contact_email": "inquiries@parasail.io",
+  "status": "ready",
+  "terms_of_service": "https://parasail.io/terms",
+  "time_created": "2025-08-17T10:55:04.976433Z"
+}
